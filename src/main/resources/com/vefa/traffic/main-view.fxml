@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.vefa.traffic.MainController"
+            prefWidth="1000" prefHeight="700">
+
+    <HBox>
+        <!-- Harita ve şehir çizimi (sol taraf) -->
+        <StackPane prefWidth="1000" prefHeight="700">
+            <ImageView fx:id="mapImage"
+                       fitWidth="1000"
+                       fitHeight="700"
+                       preserveRatio="true"/>
+            <Pane fx:id="mapPane"
+                  prefWidth="1000"
+                  prefHeight="700"
+                  pickOnBounds="false"/>
+        </StackPane>
+
+        <!-- Sağ panel -->
+        <VBox spacing="10" prefWidth="400" style="-fx-padding: 20 0 0 40;">
+            <Label text="Tarih Seçin:"/>
+            <DatePicker fx:id="datePicker"/>
+            <Label text="Zaman Dilimi Seçin:"/>
+            <ComboBox fx:id="timeCombo"/>
+            <Button text="Simülasyonu Başlat" onAction="#onSimulateClick"/>
+            <Button fx:id="findRouteButton" text="En İyi Rota Bul" onAction="#onFindRouteClick"/>
+
+
+            <Label text="Yoğunluk Grafiği:"/>
+            <BarChart fx:id="barChart" prefHeight="200" prefWidth="200">
+                <xAxis>
+                    <CategoryAxis label="Tarih"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Yoğunluk"/>
+                </yAxis>
+            </BarChart>
+
+            <Label text="Tahminler:"/>
+            <ListView fx:id="resultList" prefHeight="180"/>
+
+            <Label text="Yol Seçin:"/>
+            <ComboBox fx:id="roadCombo"/>
+
+        </VBox>
+    </HBox>
+
+</AnchorPane>
